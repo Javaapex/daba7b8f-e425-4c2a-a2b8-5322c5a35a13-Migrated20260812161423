@@ -1,0 +1,11 @@
+<header>
+<h1>Employee Management Portal</h1>
+<nav>
+<a href="${pageContext.request.contextPath}/portal?page=home">Home</a> |
+<a href="${pageContext.request.contextPath}/portal?page=employees">Employees</a> |
+<a href="${pageContext.request.contextPath}/portal?page=departments">Departments</a> |
+<a href="${pageContext.request.contextPath}/portal?page=projects">Projects</a> |
+<a href="${pageContext.request.contextPath}/portal?page=reports">Reports</a> |
+<a href="${pageContext.request.contextPath}/profile.jsp">Profile</a>
+</nav><hr>
+</header>

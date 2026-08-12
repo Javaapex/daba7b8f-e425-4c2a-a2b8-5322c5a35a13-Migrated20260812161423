@@ -1,0 +1,2058 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "JSP_UI",
+    "frameworkSignals": {
+      "springBoot": false,
+      "restController": false,
+      "mvcController": false,
+      "uiFramework": "JSP",
+      "hasUi": true,
+      "legacyEnterprise": true,
+      "openApiSpec": null,
+      "springBootPackage": ""
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT",
+      "SELENIUM"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/portal",
+        "source_file": "PortalServlet.java",
+        "controller": "PortalServlet",
+        "route_type": "servlet"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/about.jsp",
+        "source_file": "about.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/contact.jsp",
+        "source_file": "contact.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/departments.jsp",
+        "source_file": "departments.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/employee-details.jsp",
+        "source_file": "employee-details.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/employees.jsp",
+        "source_file": "employees.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/help.jsp",
+        "source_file": "help.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/home.jsp",
+        "source_file": "home.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/login.jsp",
+        "source_file": "login.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/notifications.jsp",
+        "source_file": "notifications.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/profile.jsp",
+        "source_file": "profile.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/project-details.jsp",
+        "source_file": "project-details.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/projects.jsp",
+        "source_file": "projects.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/reports.jsp",
+        "source_file": "reports.jsp",
+        "page_type": "jsp"
+      },
+      {
+        "route": "/settings.jsp",
+        "source_file": "settings.jsp",
+        "page_type": "jsp"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 56091,
+      "baseUrl": "http://127.0.0.1:56091"
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_profile_plus_llm",
+      "llmEnhanced": true,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 1,
+      "uiRoutesDetected": 15,
+      "pagesAnalyzed": 14,
+      "message": "Generated from deep source analysis: 1 API endpoint(s), 15 UI route(s), 14 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmAddedTests": 16,
+      "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+    },
+    "tests": [
+      {
+        "name": "Verify /about.jsp displays heading About",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/about.jsp",
+        "source_file": "about.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/about.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "About"
+          }
+        ]
+      },
+      {
+        "name": "Page /about.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/about.jsp",
+        "source_file": "about.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/about.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "About"
+          }
+        ]
+      },
+      {
+        "name": "Verify /about.jsp displays heading About",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/about.jsp",
+        "source_file": "about.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/about.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "About"
+          }
+        ]
+      },
+      {
+        "name": "Page /about.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/about.jsp",
+        "source_file": "about.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/about.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "About"
+          }
+        ]
+      },
+      {
+        "name": "Verify /contact.jsp displays heading Contact",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/contact.jsp",
+        "source_file": "contact.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/contact.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Contact"
+          }
+        ]
+      },
+      {
+        "name": "Page /contact.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/contact.jsp",
+        "source_file": "contact.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/contact.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Contact"
+          }
+        ]
+      },
+      {
+        "name": "Verify /contact.jsp displays heading Contact",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/contact.jsp",
+        "source_file": "contact.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/contact.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Contact"
+          }
+        ]
+      },
+      {
+        "name": "Page /contact.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/contact.jsp",
+        "source_file": "contact.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/contact.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Contact"
+          }
+        ]
+      },
+      {
+        "name": "Verify /departments.jsp displays heading Departments",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/departments.jsp",
+        "source_file": "departments.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/departments.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Departments"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "table"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Department"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Manager"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employees"
+          }
+        ]
+      },
+      {
+        "name": "Page /departments.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/departments.jsp",
+        "source_file": "departments.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/departments.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Departments"
+          }
+        ]
+      },
+      {
+        "name": "Verify /departments.jsp displays heading Departments",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/departments.jsp",
+        "source_file": "departments.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/departments.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Departments"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "table"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Department"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Manager"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employees"
+          }
+        ]
+      },
+      {
+        "name": "Page /departments.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/departments.jsp",
+        "source_file": "departments.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/departments.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Departments"
+          }
+        ]
+      },
+      {
+        "name": "Verify /employee-details.jsp displays heading Employee Details",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/employee-details.jsp",
+        "source_file": "employee-details.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/employee-details.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employee Details"
+          }
+        ]
+      },
+      {
+        "name": "Page /employee-details.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/employee-details.jsp",
+        "source_file": "employee-details.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/employee-details.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employee Details"
+          }
+        ]
+      },
+      {
+        "name": "Verify /employee-details.jsp displays heading Employee Details",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/employee-details.jsp",
+        "source_file": "employee-details.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/employee-details.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employee Details"
+          }
+        ]
+      },
+      {
+        "name": "Page /employee-details.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/employee-details.jsp",
+        "source_file": "employee-details.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/employee-details.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employee Details"
+          }
+        ]
+      },
+      {
+        "name": "Verify /employees.jsp displays heading Employees",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/employees.jsp",
+        "source_file": "employees.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/employees.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employees"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "table"
+          },
+          {
+            "type": "assert_visible",
+            "text": "ID"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Name"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Role"
+          }
+        ]
+      },
+      {
+        "name": "Page /employees.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/employees.jsp",
+        "source_file": "employees.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/employees.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employees"
+          }
+        ]
+      },
+      {
+        "name": "Verify /employees.jsp displays heading Employees",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/employees.jsp",
+        "source_file": "employees.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/employees.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employees"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "table"
+          },
+          {
+            "type": "assert_visible",
+            "text": "ID"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Name"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Role"
+          }
+        ]
+      },
+      {
+        "name": "Page /employees.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/employees.jsp",
+        "source_file": "employees.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/employees.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employees"
+          }
+        ]
+      },
+      {
+        "name": "Verify /help.jsp displays heading Help",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/help.jsp",
+        "source_file": "help.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/help.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Help"
+          }
+        ]
+      },
+      {
+        "name": "Page /help.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/help.jsp",
+        "source_file": "help.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/help.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Help"
+          }
+        ]
+      },
+      {
+        "name": "Verify /help.jsp displays heading Help",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/help.jsp",
+        "source_file": "help.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/help.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Help"
+          }
+        ]
+      },
+      {
+        "name": "Page /help.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/help.jsp",
+        "source_file": "help.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/help.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Help"
+          }
+        ]
+      },
+      {
+        "name": "Verify /home.jsp displays heading Dashboard",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/home.jsp",
+        "source_file": "home.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/home.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Dashboard"
+          }
+        ]
+      },
+      {
+        "name": "Page /home.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/home.jsp",
+        "source_file": "home.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/home.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Dashboard"
+          }
+        ]
+      },
+      {
+        "name": "Verify /home.jsp displays heading Dashboard",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/home.jsp",
+        "source_file": "home.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/home.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Dashboard"
+          }
+        ]
+      },
+      {
+        "name": "Page /home.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/home.jsp",
+        "source_file": "home.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/home.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Dashboard"
+          }
+        ]
+      },
+      {
+        "name": "Navigate to /index.jsp and verify page content renders correctly",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/index.jsp"
+          }
+        ]
+      },
+      {
+        "name": "Page /index.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/index.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Navigate to /index.jsp and verify page content renders correctly",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/index.jsp"
+          }
+        ]
+      },
+      {
+        "name": "Page /index.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/index.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Fill and submit /login.jsp form (username, password) and verify response",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login.jsp",
+        "source_file": "login.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login.jsp"
+          },
+          {
+            "type": "assert_title",
+            "title": "Login"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employee Portal"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Login"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=username]",
+            "value": "TestUser"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=password]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Submit\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='portal?page=home']"
+          }
+        ]
+      },
+      {
+        "name": "Page /login.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login.jsp",
+        "source_file": "login.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_title",
+            "title": "Login"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employee Portal"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /login.jsp shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login.jsp",
+        "source_file": "login.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login.jsp"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Submit\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Fill and submit /login.jsp form (username, password) and verify response",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/login.jsp",
+        "source_file": "login.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login.jsp"
+          },
+          {
+            "type": "assert_title",
+            "title": "Login"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employee Portal"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Login"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=username]",
+            "value": "TestUser"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=password]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Submit\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='portal?page=home']"
+          }
+        ]
+      },
+      {
+        "name": "Page /login.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/login.jsp",
+        "source_file": "login.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_title",
+            "title": "Login"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Employee Portal"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /login.jsp shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/login.jsp",
+        "source_file": "login.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login.jsp"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Submit\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify /notifications.jsp displays heading Notifications",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/notifications.jsp",
+        "source_file": "notifications.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/notifications.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Notifications"
+          }
+        ]
+      },
+      {
+        "name": "Page /notifications.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/notifications.jsp",
+        "source_file": "notifications.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/notifications.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Notifications"
+          }
+        ]
+      },
+      {
+        "name": "Verify /notifications.jsp displays heading Notifications",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/notifications.jsp",
+        "source_file": "notifications.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/notifications.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Notifications"
+          }
+        ]
+      },
+      {
+        "name": "Page /notifications.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/notifications.jsp",
+        "source_file": "notifications.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/notifications.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Notifications"
+          }
+        ]
+      },
+      {
+        "name": "Verify /profile.jsp displays heading User Profile",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/profile.jsp",
+        "source_file": "profile.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "User Profile"
+          }
+        ]
+      },
+      {
+        "name": "Page /profile.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/profile.jsp",
+        "source_file": "profile.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "User Profile"
+          }
+        ]
+      },
+      {
+        "name": "Verify /profile.jsp displays heading User Profile",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/profile.jsp",
+        "source_file": "profile.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "User Profile"
+          }
+        ]
+      },
+      {
+        "name": "Page /profile.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/profile.jsp",
+        "source_file": "profile.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "User Profile"
+          }
+        ]
+      },
+      {
+        "name": "Verify /project-details.jsp displays heading Project Details",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/project-details.jsp",
+        "source_file": "project-details.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/project-details.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Project Details"
+          }
+        ]
+      },
+      {
+        "name": "Page /project-details.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/project-details.jsp",
+        "source_file": "project-details.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/project-details.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Project Details"
+          }
+        ]
+      },
+      {
+        "name": "Verify /project-details.jsp displays heading Project Details",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/project-details.jsp",
+        "source_file": "project-details.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/project-details.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Project Details"
+          }
+        ]
+      },
+      {
+        "name": "Page /project-details.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/project-details.jsp",
+        "source_file": "project-details.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/project-details.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Project Details"
+          }
+        ]
+      },
+      {
+        "name": "Verify /projects.jsp displays heading Projects",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/projects.jsp",
+        "source_file": "projects.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/projects.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Projects"
+          }
+        ]
+      },
+      {
+        "name": "Page /projects.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/projects.jsp",
+        "source_file": "projects.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/projects.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Projects"
+          }
+        ]
+      },
+      {
+        "name": "Verify /projects.jsp displays heading Projects",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/projects.jsp",
+        "source_file": "projects.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/projects.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Projects"
+          }
+        ]
+      },
+      {
+        "name": "Page /projects.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/projects.jsp",
+        "source_file": "projects.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/projects.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Projects"
+          }
+        ]
+      },
+      {
+        "name": "Verify /reports.jsp displays heading Reports",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/reports.jsp",
+        "source_file": "reports.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/reports.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Reports"
+          }
+        ]
+      },
+      {
+        "name": "Page /reports.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/reports.jsp",
+        "source_file": "reports.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/reports.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Reports"
+          }
+        ]
+      },
+      {
+        "name": "Verify /reports.jsp displays heading Reports",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/reports.jsp",
+        "source_file": "reports.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/reports.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Reports"
+          }
+        ]
+      },
+      {
+        "name": "Page /reports.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/reports.jsp",
+        "source_file": "reports.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/reports.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Reports"
+          }
+        ]
+      },
+      {
+        "name": "Verify /settings.jsp displays heading Settings",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/settings.jsp",
+        "source_file": "settings.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/settings.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Settings"
+          }
+        ]
+      },
+      {
+        "name": "Page /settings.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/settings.jsp",
+        "source_file": "settings.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/settings.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Settings"
+          }
+        ]
+      },
+      {
+        "name": "Verify /settings.jsp displays heading Settings",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/settings.jsp",
+        "source_file": "settings.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/settings.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Settings"
+          }
+        ]
+      },
+      {
+        "name": "Page /settings.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/settings.jsp",
+        "source_file": "settings.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/settings.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Settings"
+          }
+        ]
+      },
+      {
+        "name": "Verify PortalServlet at /portal responds with content",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/portal",
+        "source_file": "PortalServlet.java",
+        "controller": "PortalServlet",
+        "route_type": "servlet",
+        "method": "GET",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/portal"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "GET /portal \u2014 endpoint responds without server error",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/portal",
+        "source_file": "PortalServlet.java",
+        "controller": "PortalServlet",
+        "route_type": "servlet",
+        "method": "GET"
+      },
+      {
+        "name": "Verify servlet /portal (PortalServlet) business logic",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/portal",
+        "source_file": "PortalServlet.java",
+        "controller": "PortalServlet",
+        "route_type": "servlet",
+        "method": "GET",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/portal"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Submit CI Request form with valid appName=TestApp, requestedBy=admin and verify success message",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/ci-request.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/ci-request.jsp"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=appName]",
+            "value": "TestApp"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=requestedBy]",
+            "value": "admin"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=submit]"
+          },
+          {
+            "type": "assert_visible",
+            "text": "CI Request submitted successfully"
+          }
+        ]
+      },
+      {
+        "name": "Submit CI Request form with valid appName=TestApp, requestedBy=admin and verify success message",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/ci-request.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/ci-request.jsp"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=appName]",
+            "value": "TestApp"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=requestedBy]",
+            "value": "admin"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=submit]"
+          },
+          {
+            "type": "assert_visible",
+            "text": "CI Request submitted successfully"
+          }
+        ]
+      },
+      {
+        "name": "Navigate to /status.jsp, verify heading \"System Status\" is visible, check table has rows",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/status.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/status.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "System Status"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "table"
+          }
+        ]
+      },
+      {
+        "name": "Navigate to /status.jsp, verify heading \"System Status\" is visible, check table has rows",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/status.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/status.jsp"
+          },
+          {
+            "type": "assert_visible",
+            "text": "System Status"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "table"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts",
+    "selenium/src/test/java/GeneratedSeleniumFunctionalTest.java",
+    "selenium/pom.xml"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": true,
+    "containerBinary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "appStartCommand": "java -jar target/*.jar --server.port=62238",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -v C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1fdb8ff\\tests-20260812-104534-5d2f548b\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      },
+      {
+        "tool": "SELENIUM",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -p 4444:4444 selenium/standalone-chrome"
+      }
+    ],
+    "baseUrl": "http://localhost:62238",
+    "containerBaseUrl": "http://host.docker.internal:62238",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation (static_file_server server on http://127.0.0.1:56091): 36 tests run, 1 passed, 35 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "port": 56091,
+      "baseUrl": "http://127.0.0.1:56091",
+      "server_type": "static_file_server",
+      "serving_dir": "C:\\migrations\\local_project_staging\\e49a8f5d-7e23-4539-a5ea-3a51adcd9059-original\\java8-maven-openliberty-jsp-portal\\src\\main\\webapp",
+      "proxied_api_prefixes": [],
+      "backend_proxy_target": null,
+      "message": "Static file server started on port 56091 serving src\\main\\webapp"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 76.873,
+        "output": "ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:337:5 \u203a Page /reports.jsp renders without errors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Page-reports-jsp-renders-without-errors-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-reports-jsp-renders-without-errors-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Page-reports-jsp-renders-without-errors-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Verify /settings.jsp displays heading Settings\" classname=\"functional.spec.ts\" time=\"0.003\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:349:5 \u203a Verify /settings.jsp displays heading Settings \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Page /settings.jsp renders without errors\" classname=\"functional.spec.ts\" time=\"0.003\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:358:5 \u203a Page /settings.jsp renders without errors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Verify PortalServlet at /portal responds with content\" classname=\"functional.spec.ts\" time=\"0.004\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:370:5 \u203a Verify PortalServlet at /portal responds with content \u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"GET /portal \u2014 endpoint responds without server error \u00b7 /portal\" classname=\"functional.spec.ts\" time=\"0.11\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-GET-portal-\u2014-en-8229e-thout-server-error-\u00b7-portal-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Ci-request.jsp Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"0.001\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:399:7 \u203a Ci-request.jsp Page \u203a form submission works correctly \u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Navigate to /status.jsp, verify heading &quot;System Status&quot; is visible, check table has rows\" classname=\"functional.spec.ts\" time=\"0.003\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:410:5 \u203a Navigate to /status.jsp, verify heading \"System Status\" is visible, check table has rows \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "ss-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:410:5 \u203a Navigate to /status.jsp, verify heading \"System Status\" is visible, check table has rows \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 36,
+        "tests_passed": 1,
+        "tests_failed": 35,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright",
+        "report_index_path": "C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1fdb8ff\\tests-20260812-104534-5d2f548b\\.functional_tests\\playwright\\playwright-report\\index.html"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Pavithra\\Downloads\\apache-maven-3.9.14-bin\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 12.659,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] -----< com.javaapex.functional:javaapex-selenium-functional-tests >-----\r\n[INFO] Building javaapex-selenium-functional-tests 1.0.0\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.4.0:resources (default-resources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1fdb8ff\\tests-20260812-104534-5d2f548b\\.functional_tests\\selenium\\src\\main\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.15.0:compile (default-compile) @ javaapex-selenium-functional-tests ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- resources:3.4.0:testResources (default-testResources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1fdb8ff\\tests-20260812-104534-5d2f548b\\.functional_tests\\selenium\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ javaapex-selenium-functional-tests ---\r\n[INFO] Recompiling the module because of changed source code.\r\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  7.516 s\r\n[INFO] Finished at: 2026-08-12T18:00:08+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project javaapex-selenium-functional-tests: Fatal error compiling: error: invalid target release: 17 -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "output_tail": "ult-compile) @ javaapex-selenium-functional-tests ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- resources:3.4.0:testResources (default-testResources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1fdb8ff\\tests-20260812-104534-5d2f548b\\.functional_tests\\selenium\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ javaapex-selenium-functional-tests ---\r\n[INFO] Recompiling the module because of changed source code.\r\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  7.516 s\r\n[INFO] Finished at: 2026-08-12T18:00:08+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project javaapex-selenium-functional-tests: Fatal error compiling: error: invalid target release: 17 -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "message": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] -----< com.javaapex.functional:javaapex-selenium-functional-tests >-----\r\n[INFO] Building javaapex-selenium-functional-tests 1.0.0\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.4.0:resources (default-resources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1f"
+      }
+    ],
+    "tests_run": 36,
+    "tests_passed": 1,
+    "tests_failed": 35,
+    "execution_mode": "external_validation",
+    "base_url": "http://127.0.0.1:56091",
+    "server_type": "static_file_server"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 36,
+    "tests_passed": 1,
+    "tests_failed": 35,
+    "message": "External validation (static_file_server server on http://127.0.0.1:56091): 36 tests run, 1 passed, 35 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 76.873,
+        "output": "ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:337:5 \u203a Page /reports.jsp renders without errors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Page-reports-jsp-renders-without-errors-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-reports-jsp-renders-without-errors-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Page-reports-jsp-renders-without-errors-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Verify /settings.jsp displays heading Settings\" classname=\"functional.spec.ts\" time=\"0.003\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:349:5 \u203a Verify /settings.jsp displays heading Settings \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-settings-jsp-displays-heading-Settings-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Page /settings.jsp renders without errors\" classname=\"functional.spec.ts\" time=\"0.003\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:358:5 \u203a Page /settings.jsp renders without errors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Page-settings-jsp-renders-without-errors-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Verify PortalServlet at /portal responds with content\" classname=\"functional.spec.ts\" time=\"0.004\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:370:5 \u203a Verify PortalServlet at /portal responds with content \u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-PortalSe-be74f-ortal-responds-with-content-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"GET /portal \u2014 endpoint responds without server error \u00b7 /portal\" classname=\"functional.spec.ts\" time=\"0.11\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-GET-portal-\u2014-en-8229e-thout-server-error-\u00b7-portal-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Ci-request.jsp Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"0.001\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:399:7 \u203a Ci-request.jsp Page \u203a form submission works correctly \u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Ci-request-jsp--418c8--submission-works-correctly-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Navigate to /status.jsp, verify heading &quot;System Status&quot; is visible, check table has rows\" classname=\"functional.spec.ts\" time=\"0.003\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:410:5 \u203a Navigate to /status.jsp, verify heading \"System Status\" is visible, check table has rows \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "ss-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:410:5 \u203a Navigate to /status.jsp, verify heading \"System Status\" is visible, check table has rows \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Pavithra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Navigate-to-sta-5595e-isible-check-table-has-rows-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 36,
+        "tests_passed": 1,
+        "tests_failed": 35,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright",
+        "report_index_path": "C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1fdb8ff\\tests-20260812-104534-5d2f548b\\.functional_tests\\playwright\\playwright-report\\index.html"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Pavithra\\Downloads\\apache-maven-3.9.14-bin\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 12.659,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] -----< com.javaapex.functional:javaapex-selenium-functional-tests >-----\r\n[INFO] Building javaapex-selenium-functional-tests 1.0.0\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.4.0:resources (default-resources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1fdb8ff\\tests-20260812-104534-5d2f548b\\.functional_tests\\selenium\\src\\main\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.15.0:compile (default-compile) @ javaapex-selenium-functional-tests ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- resources:3.4.0:testResources (default-testResources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1fdb8ff\\tests-20260812-104534-5d2f548b\\.functional_tests\\selenium\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ javaapex-selenium-functional-tests ---\r\n[INFO] Recompiling the module because of changed source code.\r\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  7.516 s\r\n[INFO] Finished at: 2026-08-12T18:00:08+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project javaapex-selenium-functional-tests: Fatal error compiling: error: invalid target release: 17 -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "output_tail": "ult-compile) @ javaapex-selenium-functional-tests ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- resources:3.4.0:testResources (default-testResources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1fdb8ff\\tests-20260812-104534-5d2f548b\\.functional_tests\\selenium\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ javaapex-selenium-functional-tests ---\r\n[INFO] Recompiling the module because of changed source code.\r\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  7.516 s\r\n[INFO] Finished at: 2026-08-12T18:00:08+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project javaapex-selenium-functional-tests: Fatal error compiling: error: invalid target release: 17 -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "message": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] -----< com.javaapex.functional:javaapex-selenium-functional-tests >-----\r\n[INFO] Building javaapex-selenium-functional-tests 1.0.0\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.4.0:resources (default-resources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\61378e21-31f3-41c7-9828-fb2ba1f"
+      }
+    ]
+  }
+}
